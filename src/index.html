@@ -9,5 +9,35 @@
 </head>
 <body>
   <app-root></app-root>
+
+  <!-- Asistente Virtual ElevaBot (IBM watsonx Orchestrate - Live) -->
+  <div id="root"></div>
+  <script>
+    window.wxOConfiguration = {
+      orchestrationID: "51901a80662f4cfa9b55818e4cef41f2_45be8729-fff0-428f-818a-d480aa28ba47",
+      hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+      rootElementID: "root",
+      deploymentPlatform: "ibmcloud",
+      crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/51901a80662f4cfa9b55818e4cef41f2:45be8729-fff0-428f-818a-d480aa28ba47::",
+      chatOptions: {
+        agentId: "bb44eff8-2ad7-433f-a5a0-4f7dbf6fd7f4",
+        agentEnvironmentId: "025017fd-e973-4528-a491-4ece73081568",
+        homeScreen: {
+          is_on: false
+        },
+        onLoad: async (instance) => {
+          await instance.updateLocale('es');
+        }
+      }
+    };
+    setTimeout(function () {
+      const script = document.createElement('script');
+      script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+      script.addEventListener('load', function () {
+        wxoLoader.init();
+      });
+      document.head.appendChild(script);
+    }, 0);
+  </script>
 </body>
 </html>
