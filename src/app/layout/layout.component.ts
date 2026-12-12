@@ -1,7 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { SesionService } from '../core/sesion.service';
+import { WatsonChatService } from '../core/watson-chat.service';
 
 interface OpcionMenu {
   id: string;
@@ -28,10 +29,11 @@ const OPCIONES: OpcionMenu[] = [
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css',
 })
-export class LayoutComponent {
+export class LayoutComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly ruta = inject(ActivatedRoute);
   private readonly sesion = inject(SesionService);
+  private readonly watsonChat = inject(WatsonChatService);
 
   readonly opciones = OPCIONES;
   readonly nombreUsuario = this.sesion.leer()?.nombre ?? '';
@@ -43,7 +45,16 @@ export class LayoutComponent {
     return this.ruta.firstChild?.snapshot?.data?.['titulo'] ?? '';
   }
 
+  ngOnInit(): void {
+    this.watsonChat.initChat();
+  }
+
+  ngOnDestroy(): void {
+    this.watsonChat.hideChat();
+  }
+
   cerrarSesion(): void {
+    this.watsonChat.hideChat();
     this.sesion.cerrar();
     this.router.navigate(['/login']);
   }
